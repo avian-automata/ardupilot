@@ -86,7 +86,7 @@ define HAL_I2C_INTERNAL_MASK 1
 # SERIAL2 UART7  TELEM2 (with flow control)
 # SERIAL3 USART6 GPS
 # SERIAL4 USART2 VTX (MSP / DisplayPort)
-# SERIAL5 UART5  RC input, single wire on the TX pin
+# SERIAL5 UART5  RC input on the TX pin (swapped)
 # SERIAL6 USART1 ESC telemetry, single wire on the TX pin
 # SERIAL7 USART3 VTX SBUS output, TX only
 SERIAL_ORDER OTG1 UART4 UART7 USART6 USART2 UART5 USART1 USART3
@@ -111,7 +111,8 @@ PC7 USART6_RX USART6
 PD5 USART2_TX USART2
 PD6 USART2_RX USART2
 
-# UART5 - RC input. Only the TX pin (PB13) is routed, used half-duplex
+# UART5 - RC input. Only the TX pin (PB13) is routed. The default option swaps
+# TX/RX so the pin is a plain receive input and is never driven
 PB13 UART5_TX UART5 NODMA
 
 # USART1 - ESC telemetry. Only the TX pin (PA9) is routed, used half-duplex
@@ -123,7 +124,7 @@ PD8 USART3_TX USART3 NODMA
 define DEFAULT_SERIAL3_PROTOCOL SerialProtocol_GPS
 define DEFAULT_SERIAL4_PROTOCOL SerialProtocol_MSP_DisplayPort
 define DEFAULT_SERIAL5_PROTOCOL SerialProtocol_RCIN
-define DEFAULT_SERIAL5_OPTIONS 4
+define DEFAULT_SERIAL5_OPTIONS 8
 define DEFAULT_SERIAL6_PROTOCOL SerialProtocol_ESCTelemetry
 define DEFAULT_SERIAL6_OPTIONS 4
 define DEFAULT_SERIAL7_PROTOCOL SerialProtocol_None
